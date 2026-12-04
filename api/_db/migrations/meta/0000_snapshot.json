@@ -1,0 +1,416 @@
+{
+  "id": "0efc5d73-bcec-451f-91ff-7796be89e968",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.banks": {
+      "name": "banks",
+      "schema": "",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "color": {
+          "name": "color",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tasa_ea": {
+          "name": "tasa_ea",
+          "type": "numeric(7, 4)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_actualizacion_tasa": {
+          "name": "fecha_actualizacion_tasa",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "monto_minimo": {
+          "name": "monto_minimo",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "plazos_disponibles": {
+          "name": "plazos_disponibles",
+          "type": "integer[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "banks_pkey": {
+          "name": "banks_pkey",
+          "columns": ["user_id", "id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "banks_id_len": {
+          "name": "banks_id_len",
+          "value": "char_length(\"banks\".\"id\") between 1 and 100"
+        },
+        "banks_nombre_len": {
+          "name": "banks_nombre_len",
+          "value": "char_length(btrim(\"banks\".\"nombre\")) between 1 and 80"
+        },
+        "banks_color_hex": {
+          "name": "banks_color_hex",
+          "value": "\"banks\".\"color\" ~ '^#[0-9a-fA-F]{6}$'"
+        },
+        "banks_tasa_rango": {
+          "name": "banks_tasa_rango",
+          "value": "\"banks\".\"tasa_ea\" >= 0 and \"banks\".\"tasa_ea\" <= 100"
+        },
+        "banks_monto_minimo": {
+          "name": "banks_monto_minimo",
+          "value": "\"banks\".\"monto_minimo\" >= 0"
+        },
+        "banks_plazos_max": {
+          "name": "banks_plazos_max",
+          "value": "cardinality(\"banks\".\"plazos_disponibles\") <= 50"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.cdts": {
+      "name": "cdts",
+      "schema": "",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bank_id": {
+          "name": "bank_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "monto_invertido": {
+          "name": "monto_invertido",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tasa_ea": {
+          "name": "tasa_ea",
+          "type": "numeric(7, 4)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "plazo_dias": {
+          "name": "plazo_dias",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_apertura": {
+          "name": "fecha_apertura",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_vencimiento": {
+          "name": "fecha_vencimiento",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "periodicidad_pago": {
+          "name": "periodicidad_pago",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "base_dias": {
+          "name": "base_dias",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 360
+        },
+        "estado": {
+          "name": "estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'activo'"
+        },
+        "renovacion_automatica": {
+          "name": "renovacion_automatica",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "renovado_desde": {
+          "name": "renovado_desde",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "notas": {
+          "name": "notas",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "cdts_user_estado_idx": {
+          "name": "cdts_user_estado_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "estado",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cdts_user_apertura_idx": {
+          "name": "cdts_user_apertura_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "fecha_apertura",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cdts_user_bank_idx": {
+          "name": "cdts_user_bank_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "bank_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "cdts_bank_fk": {
+          "name": "cdts_bank_fk",
+          "tableFrom": "cdts",
+          "tableTo": "banks",
+          "columnsFrom": ["user_id", "bank_id"],
+          "columnsTo": ["user_id", "id"],
+          "onDelete": "restrict",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {
+        "cdts_pkey": {
+          "name": "cdts_pkey",
+          "columns": ["user_id", "id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "cdts_id_len": {
+          "name": "cdts_id_len",
+          "value": "char_length(\"cdts\".\"id\") between 1 and 100"
+        },
+        "cdts_monto_positivo": {
+          "name": "cdts_monto_positivo",
+          "value": "\"cdts\".\"monto_invertido\" > 0"
+        },
+        "cdts_tasa_rango": {
+          "name": "cdts_tasa_rango",
+          "value": "\"cdts\".\"tasa_ea\" > 0 and \"cdts\".\"tasa_ea\" <= 100"
+        },
+        "cdts_plazo_rango": {
+          "name": "cdts_plazo_rango",
+          "value": "\"cdts\".\"plazo_dias\" between 1 and 3650"
+        },
+        "cdts_periodicidad": {
+          "name": "cdts_periodicidad",
+          "value": "\"cdts\".\"periodicidad_pago\" in ('mensual', 'trimestral', 'semestral', 'al_vencimiento')"
+        },
+        "cdts_base_dias": {
+          "name": "cdts_base_dias",
+          "value": "\"cdts\".\"base_dias\" in (360, 365)"
+        },
+        "cdts_estado": {
+          "name": "cdts_estado",
+          "value": "\"cdts\".\"estado\" in ('activo', 'vencido', 'renovado', 'cancelado')"
+        },
+        "cdts_notas_len": {
+          "name": "cdts_notas_len",
+          "value": "char_length(\"cdts\".\"notas\") <= 500"
+        },
+        "cdts_vencimiento_consistente": {
+          "name": "cdts_vencimiento_consistente",
+          "value": "\"cdts\".\"fecha_vencimiento\" = \"cdts\".\"fecha_apertura\" + \"cdts\".\"plazo_dias\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.user_settings": {
+      "name": "user_settings",
+      "schema": "",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "inflacion_anual": {
+          "name": "inflacion_anual",
+          "type": "numeric(7, 4)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 5
+        },
+        "aporte_mensual": {
+          "name": "aporte_mensual",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "meta_ahorro": {
+          "name": "meta_ahorro",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "settings_inflacion": {
+          "name": "settings_inflacion",
+          "value": "\"user_settings\".\"inflacion_anual\" > -50 and \"user_settings\".\"inflacion_anual\" <= 500"
+        },
+        "settings_aporte": {
+          "name": "settings_aporte",
+          "value": "\"user_settings\".\"aporte_mensual\" >= 0"
+        },
+        "settings_meta": {
+          "name": "settings_meta",
+          "value": "\"user_settings\".\"meta_ahorro\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

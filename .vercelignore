@@ -1,0 +1,5 @@
+api/_tests
+supabase/tests
+**/*.test.ts
+**/*.test.tsx
+coverage

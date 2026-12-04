@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+/* Modo oscuro por clase (.dark en <html>), controlado por useTheme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tokens semánticos. Cambian entre claro/oscuro y todos cumplen contraste AA
+ * sobre su superficie. Significado del color (siempre acompañado de ícono o texto):
+ *   gain = ganancia · warn = alerta · risk = riesgo
+ */
+:root {
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --canvas: #f8fafc;
+  --fg: #0f172a;
+  --fg-muted: #475569;
+  --border: #e2e8f0;
+  /* Bordes de controles (campos, interruptores): ≥ 3:1 sobre todas las superficies (WCAG 1.4.11). */
+  --border-strong: #7b8798;
+  --brand: #047857;
+  --brand-fg: #ffffff;
+  --gain: #047857;
+  --warn: #a8480a;
+  --risk: #b91c1c;
+  color-scheme: light;
+}
+
+.dark {
+  --surface: #0f172a;
+  --surface-muted: #1e293b;
+  --canvas: #020617;
+  --fg: #f1f5f9;
+  --fg-muted: #94a3b8;
+  --border: #1e293b;
+  --border-strong: #6b7a90;
+  --brand: #34d399;
+  --brand-fg: #022c22;
+  --gain: #34d399;
+  --warn: #fbbf24;
+  --risk: #f87171;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-canvas: var(--canvas);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-brand: var(--brand);
+  --color-brand-fg: var(--brand-fg);
+  --color-gain: var(--gain);
+  --color-warn: var(--warn);
+  --color-risk: var(--risk);
+}
+
+@theme {
+  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-fg antialiased;
+  }
+
+  /* Números tabulares: las cifras no "bailan" al actualizarse. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+
+  /* Quien pide menos movimiento en su sistema no ve animaciones ni transiciones. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
