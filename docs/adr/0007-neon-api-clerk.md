@@ -58,5 +58,11 @@ cuentas y **Vercel** para el despliegue.
 - (+) Las credenciales de la base solo existen en el servidor.
 - (−) clerk-js pesa (unos 590 kB comprimidos). Se descarga solo en modo Neon y en
   diferido, y Vite muestra un aviso de tamaño en el build.
-- (−) El despliegue real en Vercel y la conexión a Neon y Clerk reales no se
-  verificaron en este entorno: requieren las cuentas del usuario (ver README).
+- (+) Verificado con cuentas reales en local (`npm run dev:api`): Clerk, migración
+  en Neon, subir datos, renovar y aislamiento por usuario.
+- (−) **En Vercel la función `api/v1.ts` no carga** (`FUNCTION_INVOCATION_FAILED`,
+  2026-12-04). Causa probable: Vercel compila cada archivo por separado y los
+  imports relativos sin extensión fallan en ESM. Como la app usa Supabase, `api/`
+  se excluyó del despliegue (`.vercelignore`). Para usar Neon en Vercel, primero hay
+  que empaquetar la función (p. ej. con esbuild en un solo archivo) y revisar el log
+  de la función en Vercel.

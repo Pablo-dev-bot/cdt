@@ -3,3 +3,7 @@ supabase/tests
 **/*.test.ts
 **/*.test.tsx
 coverage
+# La API de Neon (api/) no se despliega mientras la app use Supabase: la función
+# no carga en Vercel (FUNCTION_INVOCATION_FAILED, ver ADR 0007). Quita esta línea
+# solo después de resolver el empaquetado de la función.
+api

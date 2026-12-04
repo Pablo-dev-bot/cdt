@@ -257,11 +257,11 @@ Supabase, más autenticación, aislamiento entre usuarios y validación.
 
 La app es un SPA estático (`dist/`). La forma de desplegarla depende del modo:
 
-| Modo       | Dónde                                     | Qué configurar                                                                                          |
-| ---------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `local`    | Vercel, Netlify, Cloudflare Pages…        | Nada: los datos quedan en el navegador de cada persona                                                  |
-| `supabase` | Vercel (u otro hosting estático)          | `VITE_DB_PROVIDER`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`; agrega el dominio a las URLs de Auth |
-| `neon`     | **Vercel** (la API vive en sus funciones) | Las 5 variables de Neon/Clerk (ver arriba); `npm run db:migrate` contra la base de producción           |
+| Modo       | Dónde                                                                   | Qué configurar                                                                                          |
+| ---------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `local`    | Vercel, Netlify, Cloudflare Pages…                                      | Nada: los datos quedan en el navegador de cada persona                                                  |
+| `supabase` | Vercel (u otro hosting estático)                                        | `VITE_DB_PROVIDER`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`; agrega el dominio a las URLs de Auth |
+| `neon`     | **Vercel** (la API vive en sus funciones; ⚠ hoy excluida, ver ADR 0007) | Las 5 variables de Neon/Clerk (ver arriba); `npm run db:migrate` contra la base de producción           |
 
 **Vercel, paso a paso:**
 
