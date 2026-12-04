@@ -1,0 +1,5 @@
+# Fin de línea LF en todo el repositorio (Prettier y el build en Linux lo esperan).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
