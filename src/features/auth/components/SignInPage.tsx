@@ -6,7 +6,7 @@ import { z } from 'zod'
 import { useSearchParams } from 'react-router'
 import { AuthError, getAuth } from '@/infrastructure/auth'
 import { t } from '@/shared/i18n'
-import { Button, Card, Field, PageHeader, Tabs, TextInput, toast } from '@/shared/ui'
+import { Button, Field, PageHeader, Tabs, TextInput, toast } from '@/shared/ui'
 import { authStore } from '../store/authStore'
 import { ProviderSignIn } from './ProviderSignIn'
 
@@ -124,9 +124,9 @@ export function SignInPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md">
+    <section className="glass-card mx-auto max-w-md p-5 sm:p-7">
       <PageHeader title={t.pages.signIn.title} description={t.pages.signIn.description} />
-      <Card>
+      <div>
         {initError?.code === 'not_configured' && (
           <p role="alert" className="mb-4 text-sm font-medium text-risk">
             {t.auth.errors.not_configured}
@@ -141,7 +141,7 @@ export function SignInPage() {
             { id: 'signUp', label: t.auth.signUpTab, panel: <AuthForm mode="signUp" /> },
           ]}
         />
-      </Card>
-    </div>
+      </div>
+    </section>
   )
 }

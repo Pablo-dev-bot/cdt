@@ -60,6 +60,82 @@
   --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
+@layer components {
+  /*
+   * Panel de vidrio con reflejo verde de la marca (pantalla de ingreso).
+   * El fondo es la superficie translúcida + desenfoque de lo que hay detrás;
+   * ::before es el brillo diagonal y ::after la línea de luz del borde superior.
+   * Superficie al 60 %: deja ver el verde de fondo y el texto conserva contraste AA.
+   */
+  .glass-card {
+    /* Reflejo más suave en claro: el texto gris sobre el brillo sigue ≥ 4,5:1. */
+    --glass-sheen: 20%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    border: 1px solid color-mix(in oklab, var(--brand) 35%, transparent);
+    background: color-mix(in oklab, var(--surface) 60%, transparent);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, white 18%, transparent),
+      0 24px 60px -24px color-mix(in oklab, var(--brand) 55%, transparent);
+  }
+
+  :where(.dark) .glass-card {
+    --glass-sheen: 30%;
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--brand) var(--glass-sheen), transparent) 0%,
+        transparent 42%
+      ),
+      radial-gradient(
+        120% 60% at 100% 100%,
+        color-mix(in oklab, var(--brand) 12%, transparent),
+        transparent 60%
+      );
+  }
+
+  .glass-card::after {
+    content: '';
+    position: absolute;
+    inset: 0 10% auto;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--brand) 80%, transparent),
+      transparent
+    );
+  }
+
+  /* Quien pide menos transparencia (o sin soporte de desenfoque) ve una superficie sólida. */
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-card {
+      background: var(--surface);
+    }
+  }
+}
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
@@ -88,5 +164,20 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/*
+ * Controles dentro del vidrio: translúcidos también. Fuera de las capas a propósito:
+ * así pesan más que las utilidades bg-* de los componentes. El texto de los campos
+ * sigue siendo --fg sobre una superficie al 55 %, con contraste de sobra.
+ */
+.glass-card :is(input, textarea, select, [role='tablist']) {
+  background-color: color-mix(in oklab, var(--surface) 55%, transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-card :is(input, textarea, select, [role='tablist']) {
+    background-color: var(--surface);
   }
 }

@@ -13,7 +13,15 @@ import { ThemeToggle } from './ThemeToggle'
  */
 export function AuthLayout() {
   return (
-    <div className="relative flex min-h-dvh flex-col items-center justify-center px-4 pt-[env(safe-area-inset-top)]">
+    <div className="relative isolate flex min-h-dvh flex-col items-center justify-center px-4 pt-[env(safe-area-inset-top)]">
+      {/* Resplandores verdes detrás del vidrio: lo que la caja desenfoca y refleja. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <div className="absolute top-[30%] left-1/2 size-[26rem] -translate-x-[85%] -translate-y-1/2 rounded-full bg-brand/25 blur-3xl" />
+        <div className="absolute top-[70%] left-1/2 size-[22rem] -translate-x-[5%] -translate-y-1/2 rounded-full bg-brand/20 blur-3xl" />
+      </div>
       <div className="absolute top-[max(0.5rem,env(safe-area-inset-top))] right-2">
         <ThemeToggle />
       </div>
