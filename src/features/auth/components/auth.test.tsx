@@ -166,4 +166,18 @@ describe('AuthGate y SignInPage', () => {
     expect(screen.getByText(t.auth.shortPassword)).toBeInTheDocument()
     expect(fake.service.signIn).not.toHaveBeenCalled()
   })
+
+  it('muestra y oculta la contraseña con un botón accesible', async () => {
+    const { user } = renderApp('/ingresar', null)
+    const password = await screen.findByLabelText(t.auth.password)
+    expect(password).toHaveAttribute('type', 'password')
+
+    await user.click(screen.getByRole('button', { name: t.auth.showPassword }))
+    expect(password).toHaveAttribute('type', 'text')
+    const hide = screen.getByRole('button', { name: t.auth.hidePassword })
+    expect(hide).toHaveAttribute('aria-pressed', 'true')
+
+    await user.click(hide)
+    expect(password).toHaveAttribute('type', 'password')
+  })
 })

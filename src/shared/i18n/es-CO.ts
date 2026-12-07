@@ -432,6 +432,8 @@ export const esCO = {
     email: 'Correo electrónico',
     password: 'Contraseña',
     passwordHint: 'Mínimo 8 caracteres.',
+    showPassword: 'Mostrar contraseña',
+    hidePassword: 'Ocultar contraseña',
     submitSignIn: 'Ingresar',
     submitSignUp: 'Crear cuenta',
     signingIn: 'Ingresando…',

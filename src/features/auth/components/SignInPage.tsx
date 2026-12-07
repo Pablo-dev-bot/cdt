@@ -1,6 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { RiMailCheckLine } from '@remixicon/react'
-import { useState } from 'react'
+import {
+  RiArrowRightLine,
+  RiEyeLine,
+  RiEyeOffLine,
+  RiLockLine,
+  RiMailCheckLine,
+  RiMailLine,
+} from '@remixicon/react'
+import { useState, type CSSProperties } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { useSearchParams } from 'react-router'
@@ -22,7 +29,14 @@ function authMessage(error: unknown): string {
   return error instanceof AuthError ? t.auth.errors[error.code] : t.auth.errors.unavailable
 }
 
+/** Orden de aparición escalonada de un bloque (ver .auth-item en index.css). */
+const stagger = (i: number) => ({ '--i': i }) as CSSProperties
+
+const fieldIcon =
+  'pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-fg-muted transition-colors peer-focus:text-brand'
+
 function AuthForm({ mode }: { mode: Mode }) {
+  const [showPassword, setShowPassword] = useState(false)
   const [message, setMessage] = useState<{ tone: 'error' | 'info'; text: string } | null>(null)
   const {
     register,
@@ -56,13 +70,17 @@ function AuthForm({ mode }: { mode: Mode }) {
     >
       <Field label={t.auth.email} error={errors.email?.message}>
         {(a11y) => (
-          <TextInput
-            {...a11y}
-            type="email"
-            autoComplete="email"
-            inputMode="email"
-            {...register('email')}
-          />
+          <div className="relative">
+            <TextInput
+              {...a11y}
+              type="email"
+              autoComplete="email"
+              inputMode="email"
+              className="peer pl-11"
+              {...register('email')}
+            />
+            <RiMailLine size={18} aria-hidden="true" className={fieldIcon} />
+          </div>
         )}
       </Field>
       <Field
@@ -71,12 +89,31 @@ function AuthForm({ mode }: { mode: Mode }) {
         hint={mode === 'signUp' ? t.auth.passwordHint : undefined}
       >
         {(a11y) => (
-          <TextInput
-            {...a11y}
-            type="password"
-            autoComplete={mode === 'signIn' ? 'current-password' : 'new-password'}
-            {...register('password')}
-          />
+          <div className="relative">
+            <TextInput
+              {...a11y}
+              type={showPassword ? 'text' : 'password'}
+              autoComplete={mode === 'signIn' ? 'current-password' : 'new-password'}
+              className="peer pr-12 pl-11"
+              {...register('password')}
+            />
+            <RiLockLine size={18} aria-hidden="true" className={fieldIcon} />
+            <button
+              type="button"
+              aria-label={showPassword ? t.auth.hidePassword : t.auth.showPassword}
+              aria-pressed={showPassword}
+              onClick={() => {
+                setShowPassword((v) => !v)
+              }}
+              className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-xl text-fg-muted transition-colors hover:text-brand"
+            >
+              {showPassword ? (
+                <RiEyeOffLine size={18} aria-hidden="true" />
+              ) : (
+                <RiEyeLine size={18} aria-hidden="true" />
+              )}
+            </button>
+          </div>
         )}
       </Field>
       {message && (
@@ -94,12 +131,15 @@ function AuthForm({ mode }: { mode: Mode }) {
           {message.text}
         </p>
       )}
-      <Button type="submit" loading={isSubmitting}>
+      <Button type="submit" loading={isSubmitting} className="auth-submit mt-1">
         {isSubmitting
           ? t.auth.signingIn
           : mode === 'signIn'
             ? t.auth.submitSignIn
             : t.auth.submitSignUp}
+        {!isSubmitting && (
+          <RiArrowRightLine size={18} aria-hidden="true" className="auth-submit__arrow" />
+        )}
       </Button>
     </form>
   )
@@ -124,14 +164,17 @@ export function SignInPage() {
   }
 
   return (
-    <section className="glass-card mx-auto max-w-md p-5 sm:p-7">
-      <PageHeader title={t.pages.signIn.title} description={t.pages.signIn.description} />
-      <div>
-        {initError?.code === 'not_configured' && (
-          <p role="alert" className="mb-4 text-sm font-medium text-risk">
-            {t.auth.errors.not_configured}
-          </p>
-        )}
+    <div className="mt-6">
+      <header className="auth-item mb-6 text-center" style={stagger(1)}>
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t.pages.signIn.title}</h1>
+        <p className="mt-1 text-sm text-fg-muted">{t.pages.signIn.description}</p>
+      </header>
+      {initError?.code === 'not_configured' && (
+        <p role="alert" className="mb-4 text-sm font-medium text-risk">
+          {t.auth.errors.not_configured}
+        </p>
+      )}
+      <div className="auth-item" style={stagger(2)}>
         <Tabs<Mode>
           label={t.auth.tabs}
           value={mode}
@@ -142,6 +185,6 @@ export function SignInPage() {
           ]}
         />
       </div>
-    </section>
+    </div>
   )
 }
