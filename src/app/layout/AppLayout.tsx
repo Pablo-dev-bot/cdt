@@ -1,7 +1,9 @@
-import { Outlet, ScrollRestoration } from 'react-router'
-import { AuthGate } from '@/features/auth'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { AuthGate, SIGN_IN_PATH } from '@/features/auth'
+import { featureFlags } from '@/shared/config'
 import { t } from '@/shared/i18n'
 import { Disclaimer, Toaster } from '@/shared/ui'
+import { AuthLayout } from './AuthLayout'
 import { BottomNav } from './BottomNav'
 import { DebugPanel } from './DebugPanel'
 import { PageSkeleton } from './PageSkeleton'
@@ -10,9 +12,14 @@ import { TopBar } from './TopBar'
 
 /**
  * Layout mobile-first: barra superior + navegación inferior en el celular;
- * barra lateral fija desde md (768 px).
+ * barra lateral fija desde md (768 px). La pantalla de ingreso usa su propio
+ * layout, sin navegación.
  */
 export function AppLayout() {
+  const { pathname } = useLocation()
+  // Sin auth (modo local) /ingresar no existe: se muestra el 404 con la navegación.
+  if (featureFlags.auth && pathname === SIGN_IN_PATH) return <AuthLayout />
+
   return (
     <div className="min-h-dvh md:flex">
       <a
